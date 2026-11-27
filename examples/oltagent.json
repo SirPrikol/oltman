@@ -1,0 +1,17 @@
+{
+  "listen": "0.0.0.0",
+  "port": 8199,
+  "timeout": 1.0,
+  "allow_write": false,
+  "auth": {
+    "user": "admin",
+    "password": "CHANGE_ME"
+  },
+  "olts": [
+    {
+      "name": "OLT-1",
+      "mac": "AA:BB:CC:00:11:22",
+      "iface": "eth0"
+    }
+  ]
+}
