@@ -1,0 +1,15 @@
+[Unit]
+Description=oltagent - light HTTP agent for GPON OLT stick (L2 proto 0x88b6)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# root обязателен: открываем AF_PACKET (сырые Ethernet-кадры)
+User=root
+ExecStart=/usr/local/bin/oltagent /etc/oltagent.json
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

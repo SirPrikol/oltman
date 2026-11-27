@@ -1,0 +1,16 @@
+[Unit]
+Description=oltman - web UI for GPON OLT stick (L2 proto 0x88b6)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# root обязателен: открываем AF_PACKET (сырые Ethernet-кадры)
+User=root
+Environment=OLTMAN_CONF=/etc/oltman/oltman.json
+ExecStart=/usr/bin/python3 /opt/oltman/oltman.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
